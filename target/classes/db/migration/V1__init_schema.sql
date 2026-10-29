@@ -49,16 +49,12 @@ CREATE TABLE IF NOT EXISTS zones (
 CREATE TABLE IF NOT EXISTS energy_readings (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     meter_id VARCHAR(50) NOT NULL,
-    zone_id BIGINT NOT NULL,
-    kwh_reading DECIMAL(10, 4) NOT NULL,
-    voltage DECIMAL(6, 2) NOT NULL DEFAULT 230.00,
-    current_amperes DECIMAL(6, 2) NOT NULL DEFAULT 0.00,
-    power_factor DECIMAL(4, 2) NOT NULL DEFAULT 0.95,
-    recorded_at TIMESTAMP NOT NULL,
+    raw_payload TEXT NOT NULL,
+    processed_payload TEXT NOT NULL,
+    timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_energy_zone FOREIGN KEY (zone_id) REFERENCES zones(id) ON DELETE RESTRICT ON UPDATE CASCADE,
     INDEX idx_energy_meter (meter_id),
-    INDEX idx_energy_zone_recorded (zone_id, recorded_at)
+    INDEX idx_energy_timestamp (timestamp)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- -----------------------------------------------------------------------------

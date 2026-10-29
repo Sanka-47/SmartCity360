@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>SmartCity360 - Energy Meter Streams (Feature A)</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 24px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 { margin: 0 0 6px 0; font-size: 24px; }
+        .header p { margin: 0; opacity: 0.85; font-size: 14px; }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            border-bottom: 2px solid #eef2f5;
+            padding-bottom: 12px;
+            color: #1e3c72;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #555;
+        }
+        .input-text, .textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .textarea {
+            font-family: 'Consolas', monospace;
+            height: 90px;
+            resize: vertical;
+        }
+        .checkbox-group {
+            display: flex;
+            gap: 16px;
+            margin: 16px 0;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        .btn-primary { background-color: #2a5298; color: white; }
+        .btn-primary:hover { background-color: #1e3c72; }
+        .btn-secondary { background-color: #64748b; color: white; }
+        .btn-secondary:hover { background-color: #475569; }
+        .btn-light { background-color: #e2e8f0; color: #333; }
+        .btn-light:hover { background-color: #cbd5e1; }
+        .alert-success {
+            padding: 12px 16px;
+            background-color: #d1fae5;
+            color: #065f46;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            border-left: 4px solid #10b981;
+        }
+        .alert-danger {
+            padding: 12px 16px;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            border-left: 4px solid #ef4444;
+        }
+        .pipeline-box {
+            background-color: #0f172a;
+            color: #38bdf8;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            word-break: break-all;
+            margin-top: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+        }
+        tr:hover { background-color: #f1f5f9; }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #e2e8f0;
+            color: #475569;
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="container">
+        <div class="header">
+            <h1>SmartCity360 - Feature A: Energy Meter Streams</h1>
+            <p>Decorator Pattern Architecture: AuthenticationDecorator &#8594; CompressionDecorator &#8594; EncryptionDecorator &#8594; BaseEnergyMeterStream</p>
+        </div>
+
+        <h:form id="telemetryForm">
+            <h:panelGroup layout="block" rendered="#{not empty energyController.statusMessage}" styleClass="alert-success">
+                <strong>Ingestion Success:</strong> #{energyController.statusMessage}
+            </h:panelGroup>
+
+            <h:panelGroup layout="block" rendered="#{not empty energyController.errorMessage}" styleClass="alert-danger">
+                <strong>Ingestion Error:</strong> #{energyController.errorMessage}
+            </h:panelGroup>
+
+            <div class="grid">
+                <!-- Left Column: Ingestion Controls -->
+                <div class="card">
+                    <h2>Ingest Telemetry Data Stream</h2>
+
+                    <div class="form-group">
+                        <label for="meterId">Smart Meter Identifier:</label>
+                        <h:inputText id="meterId" value="#{energyController.meterId}" styleClass="input-text" required="true"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rawPayload">Raw Telemetry Data Payload:</label>
+                        <h:inputTextarea id="rawPayload" value="#{energyController.rawPayload}" styleClass="textarea" required="true"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authToken">Security Authentication Token:</label>
+                        <h:inputText id="authToken" value="#{energyController.authToken}" styleClass="input-text"/>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <h:selectBooleanCheckbox id="chkAuth" value="#{energyController.enableAuthentication}"/>
+                            <label for="chkAuth">Authentication</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <h:selectBooleanCheckbox id="chkComp" value="#{energyController.enableCompression}"/>
+                            <label for="chkComp">GZIP Compression</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <h:selectBooleanCheckbox id="chkEnc" value="#{energyController.enableEncryption}"/>
+                            <label for="chkEnc">AES-128 Encryption</label>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <h:commandButton value="Process &amp; Ingest Stream"
+                                         action="#{energyController.submitTelemetry}"
+                                         styleClass="btn btn-primary"/>
+                        <h:commandButton value="Load Sample"
+                                         action="#{energyController.loadSampleData}"
+                                         styleClass="btn btn-secondary"/>
+                        <h:commandButton value="Clear"
+                                         action="#{energyController.clearForm}"
+                                         styleClass="btn btn-light"/>
+                    </div>
+                </div>
+
+                <!-- Right Column: Pipeline Inspection -->
+                <div class="card">
+                    <h2>Decorator Pipeline Inspection</h2>
+
+                    <h:panelGroup rendered="#{not empty energyController.lastReading}">
+                        <div class="form-group">
+                            <label>Reading ID / Meter:</label>
+                            <span class="badge">##{energyController.lastReading.id}</span>
+                            <strong> #{energyController.lastReading.meterId}</strong>
+                            <span style="color: #64748b; font-size: 12px; margin-left: 12px;">#{energyController.lastReading.timestamp}</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Raw Telemetry Input (Original):</label>
+                            <div class="pipeline-box" style="color: #4ade80;">
+                                #{energyController.lastReading.rawPayload}
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Processed Telemetry (Secured &amp; Encoded Payload Stored in MySQL):</label>
+                            <div class="pipeline-box">
+                                #{energyController.lastReading.processedPayload}
+                            </div>
+                        </div>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{empty energyController.lastReading}">
+                        <p style="color: #64748b; font-style: italic;">
+                            No stream processed yet. Enter telemetry on the left and click "Process &amp; Ingest Stream" to inspect the transformed stream.
+                        </p>
+                    </h:panelGroup>
+                </div>
+            </div>
+        </h:form>
+
+        <!-- Saved Ingestion History Table -->
+        <div class="card">
+            <h2>Persisted Telemetry Readings (#{energyController.totalReadingsCount} Total)</h2>
+            <h:dataTable value="#{energyController.readings}" var="r">
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    ##{r.id}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Meter ID</f:facet>
+                    <strong>#{r.meterId}</strong>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Timestamp</f:facet>
+                    #{r.timestamp}
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Raw Payload</f:facet>
+                    <code>#{r.rawPayload}</code>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Processed Payload (Encoded / Secured)</f:facet>
+                    <code>#{r.processedPayload}</code>
+                </h:column>
+            </h:dataTable>
+        </div>
+    </div>
+</h:body>
+</html>

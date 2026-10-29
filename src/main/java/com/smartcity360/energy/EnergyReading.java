@@ -1,13 +1,12 @@
 package com.smartcity360.energy;
 
-import com.smartcity360.zones.SmartZone;
 import jakarta.persistence.*;
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
- * Feature A: Energy Reading Entity representing smart meter telemetry data streams.
+ * Feature A: EnergyReading JPA Entity
+ * Represents raw and processed telemetry data streams ingested from smart energy meters.
  */
 @Entity
 @Table(name = "energy_readings")
@@ -20,24 +19,14 @@ public class EnergyReading implements Serializable {
     @Column(name = "meter_id", nullable = false, length = 50)
     private String meterId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "zone_id", nullable = false)
-    private SmartZone zone;
+    @Column(name = "raw_payload", nullable = false, columnDefinition = "TEXT")
+    private String rawPayload;
 
-    @Column(name = "kwh_reading", nullable = false, precision = 10, scale = 4)
-    private BigDecimal kwhReading;
+    @Column(name = "processed_payload", nullable = false, columnDefinition = "TEXT")
+    private String processedPayload;
 
-    @Column(name = "voltage", nullable = false, precision = 6, scale = 2)
-    private BigDecimal voltage = new BigDecimal("230.00");
-
-    @Column(name = "current_amperes", nullable = false, precision = 6, scale = 2)
-    private BigDecimal currentAmperes = BigDecimal.ZERO;
-
-    @Column(name = "power_factor", nullable = false, precision = 4, scale = 2)
-    private BigDecimal powerFactor = new BigDecimal("0.95");
-
-    @Column(name = "recorded_at", nullable = false)
-    private LocalDateTime recordedAt;
+    @Column(name = "timestamp", nullable = false)
+    private LocalDateTime timestamp;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -45,24 +34,19 @@ public class EnergyReading implements Serializable {
     @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDateTime.now();
-        if (this.recordedAt == null) {
-            this.recordedAt = LocalDateTime.now();
+        if (this.timestamp == null) {
+            this.timestamp = LocalDateTime.now();
         }
     }
 
     public EnergyReading() {
     }
 
-    public EnergyReading(String meterId, SmartZone zone, BigDecimal kwhReading,
-                         BigDecimal voltage, BigDecimal currentAmperes, BigDecimal powerFactor,
-                         LocalDateTime recordedAt) {
+    public EnergyReading(String meterId, String rawPayload, String processedPayload, LocalDateTime timestamp) {
         this.meterId = meterId;
-        this.zone = zone;
-        this.kwhReading = kwhReading;
-        this.voltage = voltage;
-        this.currentAmperes = currentAmperes;
-        this.powerFactor = powerFactor;
-        this.recordedAt = recordedAt;
+        this.rawPayload = rawPayload;
+        this.processedPayload = processedPayload;
+        this.timestamp = timestamp != null ? timestamp : LocalDateTime.now();
     }
 
     public Long getId() {
@@ -81,55 +65,46 @@ public class EnergyReading implements Serializable {
         this.meterId = meterId;
     }
 
-    public SmartZone getZone() {
-        return zone;
+    public String getRawPayload() {
+        return rawPayload;
     }
 
-    public void setZone(SmartZone zone) {
-        this.zone = zone;
+    public void setRawPayload(String rawPayload) {
+        this.rawPayload = rawPayload;
     }
 
-    public BigDecimal getKwhReading() {
-        return kwhReading;
+    public String getProcessedPayload() {
+        return processedPayload;
     }
 
-    public void setKwhReading(BigDecimal kwhReading) {
-        this.kwhReading = kwhReading;
+    public void setProcessedPayload(String processedPayload) {
+        this.processedPayload = processedPayload;
     }
 
-    public BigDecimal getVoltage() {
-        return voltage;
+    public LocalDateTime getTimestamp() {
+        return timestamp;
     }
 
-    public void setVoltage(BigDecimal voltage) {
-        this.voltage = voltage;
-    }
-
-    public BigDecimal getCurrentAmperes() {
-        return currentAmperes;
-    }
-
-    public void setCurrentAmperes(BigDecimal currentAmperes) {
-        this.currentAmperes = currentAmperes;
-    }
-
-    public BigDecimal getPowerFactor() {
-        return powerFactor;
-    }
-
-    public void setPowerFactor(BigDecimal powerFactor) {
-        this.powerFactor = powerFactor;
-    }
-
-    public LocalDateTime getRecordedAt() {
-        return recordedAt;
-    }
-
-    public void setRecordedAt(LocalDateTime recordedAt) {
-        this.recordedAt = recordedAt;
+    public void setTimestamp(LocalDateTime timestamp) {
+        this.timestamp = timestamp;
     }
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    @Override
+    public String toString() {
+        return "EnergyReading{" +
+                "id=" + id +
+                ", meterId='" + meterId + '\'' +
+                ", timestamp=" + timestamp +
+                ", rawPayloadLength=" + (rawPayload != null ? rawPayload.length() : 0) +
+                ", processedPayloadLength=" + (processedPayload != null ? processedPayload.length() : 0) +
+                '}';
     }
 }

@@ -1,3 +1,5 @@
-com\smartcity360\security\JwtTokenServiceTest.class
-com\smartcity360\policies\PolicyParserServiceTest.class
 com\smartcity360\SmartCity360ArchitectureTest.class
+com\smartcity360\energy\EnergyServiceTest.class
+com\smartcity360\security\JwtTokenServiceTest.class
+com\smartcity360\energy\EnergyDecoratorPipelineTest.class
+com\smartcity360\policies\PolicyParserServiceTest.class
