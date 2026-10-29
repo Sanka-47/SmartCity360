@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <persistence-unit name="smartcity360PU" transaction-type="JTA">
+        <description>SmartCity360 Persistence Unit configured for Payara Server 7 and MySQL</description>
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+
+        <!-- Managed JTA Data Source deployed on Payara Server 7 -->
+        <jta-data-source>jdbc/SmartCity360DS</jta-data-source>
+
+        <!-- Managed Entity Classes across Features (Package-by-Feature) -->
+        <class>com.smartcity360.common.BaseEntity</class>
+        <class>com.smartcity360.security.User</class>
+        <class>com.smartcity360.zones.SmartZone</class>
+        <class>com.smartcity360.energy.EnergyReading</class>
+        <class>com.smartcity360.complaints.CitizenComplaint</class>
+        <class>com.smartcity360.streetlights.Streetlight</class>
+        <class>com.smartcity360.policies.CityPolicy</class>
+        <class>com.smartcity360.payments.PaymentRecord</class>
+        <class>com.smartcity360.audit.AuditLog</class>
+
+        <exclude-unlisted-classes>false</exclude-unlisted-classes>
+
+        <properties>
+            <!-- EclipseLink Target Database Platform -->
+            <property name="eclipselink.target-database" value="MySQL"/>
+
+            <!-- EclipseLink Logging & Diagnostics -->
+            <property name="eclipselink.logging.level" value="FINE"/>
+            <property name="eclipselink.logging.parameters" value="true"/>
+            <property name="eclipselink.logging.logger" value="ServerLogger"/>
+
+            <!-- Schema generation disabled in JPA: schema is maintained by Flyway -->
+            <property name="eclipselink.ddl-generation" value="none"/>
+
+            <!-- Bytecode Weaving Configuration for Jakarta EE Runtime -->
+            <property name="eclipselink.weaving" value="false"/>
+            <property name="eclipselink.query-results-cache" value="false"/>
+            <property name="eclipselink.cache.shared.default" value="false"/>
+
+            <!-- Fallback Direct JDBC Properties (used when connecting outside JNDI/Container) -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/smartcity360_db?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC"/>
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value="root"/>
+        </properties>
+    </persistence-unit>
+</persistence>
