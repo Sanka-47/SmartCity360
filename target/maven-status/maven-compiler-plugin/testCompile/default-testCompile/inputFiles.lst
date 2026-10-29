@@ -5,5 +5,7 @@ D:\Software EN\SubjectRelated\OODP2\FinalProject\src\test\java\com\smartcity360\
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\test\java\com\smartcity360\policies\PolicyParserServiceTest.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\test\java\com\smartcity360\security\JwtTokenServiceTest.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\test\java\com\smartcity360\SmartCity360ArchitectureTest.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\test\java\com\smartcity360\streetlights\FlyweightPatternTest.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\test\java\com\smartcity360\streetlights\StreetLightServiceTest.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\test\java\com\smartcity360\zones\CompositePatternTest.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\test\java\com\smartcity360\zones\ZoneServiceTest.java

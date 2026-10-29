@@ -1,3 +1,4 @@
+com\smartcity360\streetlights\StreetLightService$SimulationSummary.class
 com\smartcity360\RestApplication.class
 com\smartcity360\audit\AuditResource.class
 com\smartcity360\energy\CompressionDecorator.class
@@ -5,19 +6,23 @@ com\smartcity360\energy\EnergyReadingResource.class
 com\smartcity360\payments\PaymentRecord.class
 com\smartcity360\complaints\CityManagerHandler.class
 com\smartcity360\zones\ZoneEntity.class
+com\smartcity360\streetlights\StreetLightService.class
 com\smartcity360\zones\SmartZoneRepository.class
 com\smartcity360\complaints\ComplaintEscalationResource.class
 com\smartcity360\energy\AuthenticationDecorator.class
 com\smartcity360\policies\CityPolicy.class
 com\smartcity360\security\SecurityFilter.class
+com\smartcity360\streetlights\SharedStreetLightFactory$MemorySavingsDto.class
 com\smartcity360\complaints\ComplaintEscalationResource$ComplaintRequest.class
 com\smartcity360\zones\ZoneType.class
-com\smartcity360\streetlights\StreetlightRepository.class
+com\smartcity360\streetlights\StreetLightRepository.class
 com\smartcity360\audit\AuditService.class
 com\smartcity360\complaints\CitizenComplaintResource$StatusUpdateRequest.class
+com\smartcity360\streetlights\StreetLightEntity.class
 com\smartcity360\reporting\ReportingResource.class
 com\smartcity360\complaints\ComplaintHandler.class
 com\smartcity360\zones\ZoneHierarchyResource.class
+com\smartcity360\streetlights\SharedStreetLightFactory.class
 com\smartcity360\complaints\ComplaintRepository.class
 com\smartcity360\energy\BaseEnergyMeterStream.class
 com\smartcity360\security\UserRole.class
@@ -28,7 +33,6 @@ com\smartcity360\notifications\NotificationEvent.class
 com\smartcity360\common\ResourceNotFoundException.class
 com\smartcity360\zones\ZoneService.class
 com\smartcity360\security\User.class
-com\smartcity360\streetlights\Streetlight.class
 com\smartcity360\zones\SmartZone.class
 com\smartcity360\policies\PolicyParserService$ParsedPolicy.class
 com\smartcity360\zones\Building.class
@@ -52,6 +56,7 @@ com\smartcity360\security\JwtTokenService.class
 com\smartcity360\complaints\ComplaintStatus.class
 com\smartcity360\security\SecurityFilter$1.class
 com\smartcity360\zones\SmartZoneResource.class
+com\smartcity360\streetlights\StreetLightController.class
 com\smartcity360\complaints\CitizenComplaint.class
 com\smartcity360\reporting\ReportSummaryDto.class
 com\smartcity360\policies\CityPolicyResource$PolicyCreationRequest.class
@@ -69,8 +74,11 @@ com\smartcity360\energy\EncryptionDecorator.class
 com\smartcity360\reporting\ReportingService.class
 com\smartcity360\common\BusinessException.class
 com\smartcity360\complaints\ComplaintPriority.class
+com\smartcity360\streetlights\StreetLight.class
 com\smartcity360\audit\AuditLog.class
 com\smartcity360\policies\PolicyParserService.class
+com\smartcity360\streetlights\SharedStreetLightProperties.class
 com\smartcity360\complaints\ComplaintEntity.class
 com\smartcity360\energy\EnergyReading.class
+com\smartcity360\streetlights\StreetLightSimulationResource.class
 com\smartcity360\zones\CityComponent.class

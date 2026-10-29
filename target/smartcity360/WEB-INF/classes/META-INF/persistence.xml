@@ -19,7 +19,7 @@
         <class>com.smartcity360.energy.EnergyReading</class>
         <class>com.smartcity360.complaints.CitizenComplaint</class>
         <class>com.smartcity360.complaints.ComplaintEntity</class>
-        <class>com.smartcity360.streetlights.Streetlight</class>
+        <class>com.smartcity360.streetlights.StreetLightEntity</class>
         <class>com.smartcity360.policies.CityPolicy</class>
         <class>com.smartcity360.payments.PaymentRecord</class>
         <class>com.smartcity360.audit.AuditLog</class>

@@ -49,9 +49,15 @@ D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\security\SecurityFilter.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\security\User.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\security\UserRole.java
-D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\Streetlight.java
-D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\StreetlightRepository.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\SharedStreetLightFactory.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\SharedStreetLightProperties.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\StreetLight.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\StreetLightController.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\StreetLightEntity.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\StreetLightRepository.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\StreetlightResource.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\StreetLightService.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\StreetLightSimulationResource.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\StreetlightStatus.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\Building.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\CityComponent.java
