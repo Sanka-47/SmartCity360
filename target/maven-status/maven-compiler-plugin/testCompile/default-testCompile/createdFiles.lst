@@ -1,11 +1,13 @@
 com\smartcity360\zones\ZoneServiceTest.class
-com\smartcity360\complaints\ChainOfResponsibilityTest.class
+com\smartcity360\policies\PolicyInterpreterServiceTest.class
 com\smartcity360\security\JwtTokenServiceTest.class
 com\smartcity360\streetlights\FlyweightPatternTest.class
 com\smartcity360\zones\CompositePatternTest.class
+com\smartcity360\policies\PolicyParserServiceTest.class
+com\smartcity360\policies\InterpreterPatternTest.class
+com\smartcity360\complaints\ChainOfResponsibilityTest.class
 com\smartcity360\SmartCity360ArchitectureTest.class
 com\smartcity360\streetlights\StreetLightServiceTest.class
 com\smartcity360\complaints\ComplaintServiceTest.class
 com\smartcity360\energy\EnergyServiceTest.class
 com\smartcity360\energy\EnergyDecoratorPipelineTest.class
-com\smartcity360\policies\PolicyParserServiceTest.class
