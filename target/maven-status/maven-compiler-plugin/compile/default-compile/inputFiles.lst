@@ -43,7 +43,16 @@ D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\StreetlightRepository.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\StreetlightResource.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\streetlights\StreetlightStatus.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\Building.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\CityComponent.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\CompositeZone.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\SmartZone.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\SmartZoneRepository.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\SmartZoneResource.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\ZoneController.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\ZoneEntity.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\ZoneHierarchyResource.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\ZoneRepository.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\ZoneService.java
 D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\ZoneStatus.java
+D:\Software EN\SubjectRelated\OODP2\FinalProject\src\main\java\com\smartcity360\zones\ZoneType.java

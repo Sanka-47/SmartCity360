@@ -15,6 +15,7 @@
         <class>com.smartcity360.common.BaseEntity</class>
         <class>com.smartcity360.security.User</class>
         <class>com.smartcity360.zones.SmartZone</class>
+        <class>com.smartcity360.zones.ZoneEntity</class>
         <class>com.smartcity360.energy.EnergyReading</class>
         <class>com.smartcity360.complaints.CitizenComplaint</class>
         <class>com.smartcity360.streetlights.Streetlight</class>

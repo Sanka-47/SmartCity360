@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.smartcity360.energy.EnergyServiceTest
 -------------------------------------------------------------------------------
-Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.784 s -- in com.smartcity360.energy.EnergyServiceTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.809 s -- in com.smartcity360.energy.EnergyServiceTest

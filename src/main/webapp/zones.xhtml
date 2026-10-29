@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>SmartCity360 - Smart Zones Hierarchy (Feature B)</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 24px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 { margin: 0 0 6px 0; font-size: 24px; }
+        .header p { margin: 0; opacity: 0.9; font-size: 14px; }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            border-bottom: 2px solid #eef2f5;
+            padding-bottom: 12px;
+            color: #0f766e;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #555;
+        }
+        .input-text, .select-box {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        .btn-danger { background-color: #dc2626; color: white; }
+        .btn-danger:hover { background-color: #b91c1c; }
+        .btn-success { background-color: #16a34a; color: white; }
+        .btn-success:hover { background-color: #15803d; }
+        .btn-primary { background-color: #0f766e; color: white; }
+        .btn-primary:hover { background-color: #115e59; }
+        .alert-success {
+            padding: 12px 16px;
+            background-color: #d1fae5;
+            color: #065f46;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            border-left: 4px solid #10b981;
+        }
+        .alert-danger {
+            padding: 12px 16px;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            border-left: 4px solid #ef4444;
+        }
+        .tree-box {
+            background-color: #1e293b;
+            color: #f1f5f9;
+            padding: 16px;
+            border-radius: 6px;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-x: auto;
+        }
+        .stat-card {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #166534;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+        }
+        tr:hover { background-color: #f1f5f9; }
+        .badge-city { background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 11px; }
+        .badge-district { background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 11px; }
+        .badge-street { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 11px; }
+        .badge-building { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 11px; }
+        .power-on { color: #16a34a; font-weight: bold; }
+        .power-off { color: #dc2626; font-weight: bold; }
+    </style>
+</h:head>
+<h:body>
+    <div class="container">
+        <div class="header">
+            <h1>SmartCity360 - Feature B: Smart Zones Hierarchy</h1>
+            <p>Composite Pattern: CityComponent &#8594; CompositeZone (City, District, Street) &amp; Building (Leaf)</p>
+        </div>
+
+        <h:form id="zoneForm">
+            <h:panelGroup layout="block" rendered="#{not empty zoneController.statusMessage}" styleClass="alert-success">
+                <strong>Action Success:</strong> #{zoneController.statusMessage}
+            </h:panelGroup>
+
+            <h:panelGroup layout="block" rendered="#{not empty zoneController.errorMessage}" styleClass="alert-danger">
+                <strong>Action Error:</strong> #{zoneController.errorMessage}
+            </h:panelGroup>
+
+            <div class="grid">
+                <!-- Left Column: Administrative Power Controls -->
+                <div class="card">
+                    <h2>Emergency Power Controls (Recursive Actions)</h2>
+
+                    <div class="stat-card">
+                        <div>Total Active Grid Energy Consumption:</div>
+                        <div class="stat-value">#{zoneController.totalCityUsage} kWh</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="selectZone">Target Zone for Power Operation:</label>
+                        <h:selectOneMenu id="selectZone" value="#{zoneController.selectedZoneId}" styleClass="select-box">
+                            <f:selectItem itemLabel="-- Select Target Zone or Building --" itemValue=""/>
+                            <f:selectItems value="#{zoneController.allZones}" var="z"
+                                           itemValue="#{z.id}"
+                                           itemLabel="[#{z.zoneType}] #{z.name} (ID: ##{z.id}) - Power: #{z.powerActive ? 'ON' : 'OFF'}"/>
+                        </h:selectOneMenu>
+                    </div>
+
+                    <div class="btn-group">
+                        <h:commandButton value="Emergency Power Shutdown"
+                                         action="#{zoneController.shutdownSelectedZone}"
+                                         styleClass="btn btn-danger"/>
+                        <h:commandButton value="Restore Power"
+                                         action="#{zoneController.restoreSelectedZone}"
+                                         styleClass="btn btn-success"/>
+                        <h:commandButton value="Refresh Graph"
+                                         action="#{zoneController.refreshView}"
+                                         styleClass="btn btn-primary"/>
+                    </div>
+                </div>
+
+                <!-- Right Column: Add Zone Form -->
+                <div class="card">
+                    <h2>Add New Municipal Component</h2>
+
+                    <div class="form-group">
+                        <label for="newName">Component Name:</label>
+                        <h:inputText id="newName" value="#{zoneController.newName}" styleClass="input-text" required="true"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newType">Component Tier Type:</label>
+                        <h:selectOneMenu id="newType" value="#{zoneController.newType}" styleClass="select-box">
+                            <f:selectItems value="#{zoneController.availableZoneTypes}"/>
+                        </h:selectOneMenu>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newParent">Parent Container:</label>
+                        <h:selectOneMenu id="newParent" value="#{zoneController.newParentId}" styleClass="select-box">
+                            <f:selectItem itemLabel="-- None (Root Node) --" itemValue=""/>
+                            <f:selectItems value="#{zoneController.allZones}" var="p"
+                                           itemValue="#{p.id}"
+                                           itemLabel="[#{p.zoneType}] #{p.name} (##{p.id})"/>
+                        </h:selectOneMenu>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newUsage">Base Energy Usage (kWh - for Buildings):</label>
+                        <h:inputText id="newUsage" value="#{zoneController.newEnergyUsage}" styleClass="input-text"/>
+                    </div>
+
+                    <h:commandButton value="Create Component" action="#{zoneController.createZone}" styleClass="btn btn-primary"/>
+                </div>
+            </div>
+
+            <!-- Composite Tree Hierarchy Table -->
+            <div class="card">
+                <h2>Hierarchical Municipal Inventory</h2>
+                <h:dataTable value="#{zoneController.allZones}" var="zone">
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        ##{zone.id}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Name</f:facet>
+                        <strong>#{zone.name}</strong>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Tier Classification</f:facet>
+                        <span class="badge-#{zone.zoneType.toString().toLowerCase()}">#{zone.zoneType}</span>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Parent</f:facet>
+                        #{zone.parent != null ? zone.parent.name : '(Root)'}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Power Status</f:facet>
+                        <span class="#{zone.powerActive ? 'power-on' : 'power-off'}">
+                            #{zone.powerActive ? 'ACTIVE (ON)' : 'SHUTDOWN (OFF)'}
+                        </span>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Base Usage (kWh)</f:facet>
+                        #{zone.energyUsage} kWh
+                    </h:column>
+                </h:dataTable>
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>
