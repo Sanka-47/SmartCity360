@@ -7,7 +7,6 @@ import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -19,21 +18,21 @@ import java.util.List;
 public class StreetlightResource {
 
     @Inject
-    private StreetlightRepository streetlightRepository;
+    private StreetLightRepository streetLightRepository;
 
     @GET
-    public Response getAllStreetlights(@QueryParam("zoneId") Long zoneId) {
-        List<Streetlight> streetlights = (zoneId != null)
-                ? streetlightRepository.findByZone(zoneId)
-                : streetlightRepository.findAll();
+    public Response getAllStreetlights(@QueryParam("status") String status) {
+        List<StreetLightEntity> streetlights = (status != null && !status.isBlank())
+                ? streetLightRepository.findByStatus(status)
+                : streetLightRepository.findAll();
         return Response.ok(ApiResponse.ok(streetlights)).build();
     }
 
     @GET
     @Path("/{id}")
     public Response getById(@PathParam("id") Long id) {
-        Streetlight light = streetlightRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Streetlight", id));
+        StreetLightEntity light = streetLightRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("StreetLight", id));
         return Response.ok(ApiResponse.ok(light)).build();
     }
 
@@ -44,20 +43,19 @@ public class StreetlightResource {
             throw new BusinessException("Brightness level must be between 0 and 100 percent");
         }
 
-        Streetlight light = streetlightRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Streetlight", id));
+        StreetLightEntity light = streetLightRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("StreetLight", id));
 
-        light.setBrightnessLevel(command.brightness());
+        light.setCurrentBrightness(command.brightness());
         if (command.brightness() == 0) {
-            light.setStatus(StreetlightStatus.OFF);
+            light.setStatus("OFF");
         } else if (command.brightness() < 100) {
-            light.setStatus(StreetlightStatus.DIMMED);
+            light.setStatus("DIMMED");
         } else {
-            light.setStatus(StreetlightStatus.ON);
+            light.setStatus("ON");
         }
-        light.setLastPingAt(LocalDateTime.now());
 
-        Streetlight updated = streetlightRepository.save(light);
+        StreetLightEntity updated = streetLightRepository.save(light);
         return Response.ok(ApiResponse.ok("Streetlight brightness adjusted", updated)).build();
     }
 

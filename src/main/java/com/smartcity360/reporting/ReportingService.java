@@ -20,7 +20,7 @@ public class ReportingService {
                 .setParameter("s1", ComplaintStatus.SUBMITTED)
                 .setParameter("s2", ComplaintStatus.IN_PROGRESS)
                 .getSingleResult();
-        long totalStreetlights = em.createQuery("SELECT COUNT(s) FROM Streetlight s", Long.class).getSingleResult();
+        long totalStreetlights = em.createQuery("SELECT COUNT(s) FROM StreetLightEntity s", Long.class).getSingleResult();
 
         return new ReportSummaryDto(
                 totalZones,
