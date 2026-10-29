@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>SmartCity360 - Complaint Escalations (Feature C)</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 24px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 { margin: 0 0 6px 0; font-size: 24px; }
+        .header p { margin: 0; opacity: 0.9; font-size: 14px; }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            margin-bottom: 24px;
+        }
+        .card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            border-bottom: 2px solid #eef2f5;
+            padding-bottom: 12px;
+            color: #c2410c;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #555;
+        }
+        .input-text, .textarea, .select-box {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .textarea {
+            height: 90px;
+            resize: vertical;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        .btn-primary { background-color: #ea580c; color: white; }
+        .btn-primary:hover { background-color: #c2410c; }
+        .btn-secondary { background-color: #64748b; color: white; }
+        .btn-secondary:hover { background-color: #475569; }
+        .btn-light { background-color: #e2e8f0; color: #333; }
+        .btn-light:hover { background-color: #cbd5e1; }
+        .alert-success {
+            padding: 12px 16px;
+            background-color: #d1fae5;
+            color: #065f46;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            border-left: 4px solid #10b981;
+        }
+        .alert-danger {
+            padding: 12px 16px;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            border-left: 4px solid #ef4444;
+        }
+        .chain-box {
+            background-color: #1e293b;
+            color: #f1f5f9;
+            padding: 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .chain-step {
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .step-local { background: #334155; border-left: 4px solid #38bdf8; }
+        .step-sup { background: #334155; border-left: 4px solid #facc15; }
+        .step-cm { background: #334155; border-left: 4px solid #f87171; }
+        .badge-low { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 11px; }
+        .badge-medium { background: #fef9c3; color: #854d0e; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 11px; }
+        .badge-high { background: #ffedd5; color: #9a3412; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 11px; }
+        .badge-critical { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 12px; font-weight: 600; font-size: 11px; }
+        .status-resolved { color: #16a34a; font-weight: bold; }
+        .status-progress { color: #ea580c; font-weight: bold; }
+        .status-escalated { color: #dc2626; font-weight: bold; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+        }
+        tr:hover { background-color: #f1f5f9; }
+    </style>
+</h:head>
+<h:body>
+    <div class="container">
+        <div class="header">
+            <h1>SmartCity360 - Feature C: Citizen Complaints Escalation</h1>
+            <p>Chain of Responsibility Pattern: LocalStaffHandler (Low) &#8594; SupervisorHandler (Medium) &#8594; CityManagerHandler (High / Critical)</p>
+        </div>
+
+        <h:form id="complaintForm">
+            <h:panelGroup layout="block" rendered="#{not empty complaintController.statusMessage}" styleClass="alert-success">
+                <strong>Notification:</strong> #{complaintController.statusMessage}
+            </h:panelGroup>
+
+            <h:panelGroup layout="block" rendered="#{not empty complaintController.errorMessage}" styleClass="alert-danger">
+                <strong>Error:</strong> #{complaintController.errorMessage}
+            </h:panelGroup>
+
+            <div class="grid">
+                <!-- Left Column: Submit Complaint Form -->
+                <div class="card">
+                    <h2>Lodge Citizen Complaint</h2>
+
+                    <div class="form-group">
+                        <label for="citizenName">Citizen Full Name:</label>
+                        <h:inputText id="citizenName" value="#{complaintController.citizenName}" styleClass="input-text" required="true"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="severityLevel">Severity Level:</label>
+                        <h:selectOneMenu id="severityLevel" value="#{complaintController.severityLevel}" styleClass="select-box">
+                            <f:selectItems value="#{complaintController.availableSeverities}"/>
+                        </h:selectOneMenu>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Incident Description:</label>
+                        <h:inputTextarea id="description" value="#{complaintController.description}" styleClass="textarea" required="true"/>
+                    </div>
+
+                    <div class="btn-group">
+                        <h:commandButton value="Dispatch to Chain" action="#{complaintController.submitComplaint}" styleClass="btn btn-primary"/>
+                        <h:commandButton value="Sample: Low" action="#{complaintController.loadSample('Low')}" styleClass="btn btn-secondary"/>
+                        <h:commandButton value="Sample: Medium" action="#{complaintController.loadSample('Medium')}" styleClass="btn btn-secondary"/>
+                        <h:commandButton value="Sample: High" action="#{complaintController.loadSample('High')}" styleClass="btn btn-secondary"/>
+                        <h:commandButton value="Sample: Critical" action="#{complaintController.loadSample('Critical')}" styleClass="btn btn-secondary"/>
+                        <h:commandButton value="Clear" action="#{complaintController.clearForm}" styleClass="btn btn-light"/>
+                    </div>
+                </div>
+
+                <!-- Right Column: Chain Visualizer & Last Handled Result -->
+                <div class="card">
+                    <h2>Chain of Responsibility Routing</h2>
+
+                    <div class="chain-box">
+                        <div class="chain-step step-local">
+                            <div><strong>Tier 1: Local Staff Handler</strong></div>
+                            <span class="badge-low">Resolves 'Low'</span>
+                        </div>
+                        <div style="text-align: center; color: #94a3b8; font-size: 16px;">&#8595; (Escalates if &gt; Low)</div>
+                        <div class="chain-step step-sup">
+                            <div><strong>Tier 2: Department Supervisor Handler</strong></div>
+                            <span class="badge-medium">Resolves 'Medium'</span>
+                        </div>
+                        <div style="text-align: center; color: #94a3b8; font-size: 16px;">&#8595; (Escalates if &gt; Medium)</div>
+                        <div class="chain-step step-cm">
+                            <div><strong>Tier 3: City Manager Handler</strong></div>
+                            <span class="badge-critical">High / Critical Emergency</span>
+                        </div>
+                    </div>
+
+                    <h:panelGroup rendered="#{not empty complaintController.lastComplaint}" layout="block" style="margin-top: 16px;">
+                        <h3 style="font-size: 14px; margin-bottom: 8px; color: #c2410c;">Last Routed Complaint</h3>
+                        <div><strong>ID:</strong> ##{complaintController.lastComplaint.id}</div>
+                        <div><strong>Citizen:</strong> #{complaintController.lastComplaint.citizenName}</div>
+                        <div><strong>Current Handler:</strong> <span style="color: #ea580c; font-weight: bold;">#{complaintController.lastComplaint.currentHandler}</span></div>
+                        <div><strong>Status:</strong> #{complaintController.lastComplaint.status}</div>
+                        <div><strong>Resolution Notes:</strong> <em>#{complaintController.lastComplaint.resolutionNotes}</em></div>
+                    </h:panelGroup>
+                </div>
+            </div>
+
+            <!-- Complaint History Table -->
+            <div class="card">
+                <h2>Complaint Escalation Log (#{complaintController.totalCount} Total)</h2>
+                <h:dataTable value="#{complaintController.complaints}" var="c">
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        ##{c.id}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Citizen</f:facet>
+                        <strong>#{c.citizenName}</strong>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Severity</f:facet>
+                        <span class="badge-#{c.severityLevel.toString().toLowerCase()}">#{c.severityLevel}</span>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Current Handler</f:facet>
+                        <strong>#{c.currentHandler}</strong>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Status</f:facet>
+                        <span class="status-#{c.status.toLowerCase().replace('_', '')}">
+                            #{c.status}
+                        </span>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Description</f:facet>
+                        #{c.description}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Resolution / Escalation Notes</f:facet>
+                        <small>#{c.resolutionNotes}</small>
+                    </h:column>
+                </h:dataTable>
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>
