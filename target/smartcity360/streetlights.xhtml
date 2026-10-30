@@ -229,7 +229,7 @@
                         <div class="metric-box">
                             <div class="metric-val" style="color: #10b981;">
                                 <h:outputText value="#{streetLightController.simulationSummary.memorySavingsPercentage()}">
-                                    <f:formatNumber pattern="#0.0" />
+                                    <f:convertNumber pattern="#0.0" />
                                 </h:outputText>%
                             </div>
                             <div class="metric-lbl">RAM Footprint Saved</div>
@@ -237,7 +237,7 @@
                         <div class="metric-box">
                             <div class="metric-val">
                                 <h:outputText value="#{streetLightController.simulationSummary.totalPowerKilowatts()}">
-                                    <f:formatNumber pattern="#,##0.0" />
+                                    <f:convertNumber pattern="#,##0.0" />
                                 </h:outputText> kW
                             </div>
                             <div class="metric-lbl">Simulated Fleet Power</div>
@@ -249,7 +249,7 @@
                         <div class="metric-box">
                             <div class="metric-val">
                                 <h:outputText value="#{streetLightController.simulationSummary.estimatedOptimizedBytes() / 1024}">
-                                    <f:formatNumber pattern="#,##0" />
+                                    <f:convertNumber pattern="#,##0" />
                                 </h:outputText> KB
                             </div>
                             <div class="metric-lbl">Optimized Memory</div>
