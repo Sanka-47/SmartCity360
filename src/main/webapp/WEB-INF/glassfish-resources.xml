@@ -4,22 +4,21 @@
 <resources>
     <!-- ======================================================================= -->
     <!-- Payara Server 6 JDBC Connection Pool for MySQL (smartcity360_db)         -->
-    <!-- Automatically deployed by Payara Server 6 on application startup        -->
     <!-- ======================================================================= -->
     <jdbc-connection-pool name="SmartCity360Pool"
-                          res-type="javax.sql.DataSource"
-                          datasource-classname="com.mysql.cj.jdbc.MysqlDataSource"
+                          res-type="javax.sql.ConnectionPoolDataSource"
+                          datasource-classname="com.mysql.cj.jdbc.MysqlConnectionPoolDataSource"
                           ping="true">
-        <property name="ServerName" value="localhost"/>
-        <property name="PortNumber" value="3306"/>
-        <property name="DatabaseName" value="smartcity360_db"/>
-        <property name="User" value="root"/>
-        <property name="Password" value="root"/>
-        <property name="UseSSL" value="false"/>
-        <property name="AllowPublicKeyRetrieval" value="true"/>
-        <property name="ServerTimezone" value="UTC"/>
-        <property name="ZeroDateTimeBehavior" value="CONVERT_TO_NULL"/>
-        <property name="CharacterEncoding" value="UTF-8"/>
+        <property name="serverName" value="localhost"/>
+        <property name="portNumber" value="3306"/>
+        <property name="databaseName" value="smartcity360_db"/>
+        <property name="user" value="root"/>
+        <property name="password" value="KALINDUprado47"/>
+        <property name="useSSL" value="false"/>
+        <property name="allowPublicKeyRetrieval" value="true"/>
+        <property name="serverTimezone" value="UTC"/>
+        <property name="zeroDateTimeBehavior" value="CONVERT_TO_NULL"/>
+        <property name="characterEncoding" value="UTF-8"/>
     </jdbc-connection-pool>
 
     <!-- JNDI Resource bound for Jakarta EE 10 / Payara 6 Container Managed JTA -->

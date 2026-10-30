@@ -137,7 +137,7 @@
                 <configuration>
                     <url>jdbc:mysql://localhost:3306/smartcity360_db?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC</url>
                     <user>root</user>
-                    <password>root</password>
+                    <password>KALINDUprado47</password>
                     <locations>
                         <location>filesystem:src/main/resources/db/migration</location>
                     </locations>
