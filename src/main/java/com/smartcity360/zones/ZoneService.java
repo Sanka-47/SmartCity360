@@ -49,11 +49,11 @@ public class ZoneService {
 
         if (rootEntities.isEmpty()) {
             // Fallback if circular or corrupted: use the first node as root
-            return assembleCompositeNode(allEntities.getFirst(), childrenMap);
+            return assembleCompositeNode(allEntities.get(0), childrenMap);
         }
 
         if (rootEntities.size() == 1) {
-            return assembleCompositeNode(rootEntities.getFirst(), childrenMap);
+            return assembleCompositeNode(rootEntities.get(0), childrenMap);
         }
 
         // If multiple roots exist, group under a unified City root container

@@ -167,7 +167,7 @@ public class StreetLightService implements Serializable {
      * Updates extrinsic brightness and operational status in the database.
      */
     public void updateBrightness(Long id, int brightness) {
-        int clamped = Math.clamp(brightness, 0, 100);
+        int clamped = Math.max(0, Math.min(100, brightness));
         String status = (clamped == 0) ? "OFF" : (clamped < 100 ? "DIMMED" : "ON");
         repository.updateBrightnessAndStatus(id, clamped, status);
     }

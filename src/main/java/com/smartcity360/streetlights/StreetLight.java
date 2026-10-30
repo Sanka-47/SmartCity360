@@ -30,7 +30,7 @@ public class StreetLight implements Serializable {
         this.poleCode = poleCode;
         this.latitude = latitude;
         this.longitude = longitude;
-        this.currentBrightness = Math.clamp(currentBrightness, 0, 100);
+        this.currentBrightness = Math.max(0, Math.min(100, currentBrightness));
         this.status = (status != null && !status.isBlank()) ? status : "OFF";
         this.properties = Objects.requireNonNull(properties, "SharedStreetLightProperties must not be null");
     }
@@ -61,7 +61,7 @@ public class StreetLight implements Serializable {
      * @param brightness Percentage between 0 and 100
      */
     public void setBrightness(int brightness) {
-        this.currentBrightness = Math.clamp(brightness, 0, 100);
+        this.currentBrightness = Math.max(0, Math.min(100, brightness));
         if ("FAULT".equalsIgnoreCase(this.status)) {
             return; // Retain FAULT status if equipment has an active alarm
         }

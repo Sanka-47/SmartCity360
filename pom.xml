@@ -10,13 +10,13 @@
     <packaging>war</packaging>
 
     <name>SmartCity360 Modular Monolith</name>
-    <description>SmartCity360 Modular Monolith backend using Jakarta EE 10 and Java 21 for Payara Server 6</description>
+    <description>SmartCity360 Modular Monolith backend using Jakarta EE 10 and Java 17 for Payara Server 6</description>
 
     <properties>
-        <!-- Java 21 LTS Target -->
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
-        <maven.compiler.release>21</maven.compiler.release>
+        <!-- Java 17 LTS Target -->
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
@@ -89,13 +89,13 @@
     <build>
         <finalName>smartcity360</finalName>
         <plugins>
-            <!-- Compiler Plugin targeting Java 21 -->
+            <!-- Compiler Plugin targeting Java 17 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven-compiler-plugin.version}</version>
                 <configuration>
-                    <release>21</release>
+                    <release>17</release>
                 </configuration>
             </plugin>
 
