@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE resources PUBLIC "-//Payara.fish//DTD Payara Server 4.x Resource Definitions//EN"
+        "https://raw.githubusercontent.com/payara/Payara-Community-Documentation/master/documentation/payara-server/public-schema/payara-resources_1_6.dtd">
+<resources>
+    <!-- ======================================================================= -->
+    <!-- Payara Server 6 JDBC Connection Pool for MySQL (smartcity360_db)         -->
+    <!-- Automatically deployed by Payara Server 6 on application startup        -->
+    <!-- ======================================================================= -->
+    <jdbc-connection-pool name="SmartCity360Pool"
+                          res-type="javax.sql.DataSource"
+                          datasource-classname="com.mysql.cj.jdbc.MysqlDataSource"
+                          ping="true">
+        <property name="ServerName" value="localhost"/>
+        <property name="PortNumber" value="3306"/>
+        <property name="DatabaseName" value="smartcity360_db"/>
+        <property name="User" value="root"/>
+        <property name="Password" value="root"/>
+        <property name="UseSSL" value="false"/>
+        <property name="AllowPublicKeyRetrieval" value="true"/>
+        <property name="ServerTimezone" value="UTC"/>
+        <property name="ZeroDateTimeBehavior" value="CONVERT_TO_NULL"/>
+        <property name="CharacterEncoding" value="UTF-8"/>
+    </jdbc-connection-pool>
+
+    <!-- JNDI Resource bound for Jakarta EE 10 / Payara 6 Container Managed JTA -->
+    <jdbc-resource jndi-name="jdbc/SmartCity360DS" pool-name="SmartCity360Pool"/>
+</resources>

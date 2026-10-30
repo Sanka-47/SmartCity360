@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <persistence xmlns="https://jakarta.ee/xml/ns/persistence"
              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
-             version="3.2">
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
+             version="3.1">
 
     <persistence-unit name="smartcity360PU" transaction-type="JTA">
-        <description>SmartCity360 Persistence Unit configured for Payara Server 7 and MySQL</description>
+        <description>SmartCity360 Persistence Unit configured for Payara Server 6 (Jakarta EE 10) and MySQL</description>
         <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
 
-        <!-- Managed JTA Data Source deployed on Payara Server 7 -->
+        <!-- Managed JTA Data Source deployed on Payara Server 6 -->
         <jta-data-source>jdbc/SmartCity360DS</jta-data-source>
 
         <!-- Managed Entity Classes across Features (Package-by-Feature) -->
