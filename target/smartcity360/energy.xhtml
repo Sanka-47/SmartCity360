@@ -161,6 +161,38 @@
             background: #e2e8f0;
             color: #475569;
         }
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 12px;
+        }
+        .table-responsive table {
+            margin-top: 0;
+            white-space: nowrap;
+        }
+        .table-responsive code {
+            font-family: 'Consolas', monospace;
+            background-color: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        .table-responsive::-webkit-scrollbar {
+            height: 8px;
+        }
+        .table-responsive::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .table-responsive::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
     </style>
 </h:head>
 <h:body>
@@ -266,28 +298,30 @@
         <!-- Saved Ingestion History Table -->
         <div class="card">
             <h2>Persisted Telemetry Readings (#{energyController.totalReadingsCount} Total)</h2>
-            <h:dataTable value="#{energyController.readings}" var="r">
-                <h:column>
-                    <f:facet name="header">ID</f:facet>
-                    ##{r.id}
-                </h:column>
-                <h:column>
-                    <f:facet name="header">Meter ID</f:facet>
-                    <strong>#{r.meterId}</strong>
-                </h:column>
-                <h:column>
-                    <f:facet name="header">Timestamp</f:facet>
-                    #{r.timestamp}
-                </h:column>
-                <h:column>
-                    <f:facet name="header">Raw Payload</f:facet>
-                    <code>#{r.rawPayload}</code>
-                </h:column>
-                <h:column>
-                    <f:facet name="header">Processed Payload (Encoded / Secured)</f:facet>
-                    <code>#{r.processedPayload}</code>
-                </h:column>
-            </h:dataTable>
+            <div class="table-responsive">
+                <h:dataTable value="#{energyController.readings}" var="r">
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        ##{r.id}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Meter ID</f:facet>
+                        <strong>#{r.meterId}</strong>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Timestamp</f:facet>
+                        #{r.timestamp}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Raw Payload</f:facet>
+                        <code>#{r.rawPayload}</code>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Processed Payload (Encoded / Secured)</f:facet>
+                        <code>#{r.processedPayload}</code>
+                    </h:column>
+                </h:dataTable>
+            </div>
         </div>
     </div>
 </h:body>
